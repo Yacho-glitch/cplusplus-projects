@@ -74,7 +74,7 @@ int main() {
             }
         }
 
-        cout << "\n After the pass : " << i << "\n";
+        cout << "\nAfter the pass : " << i << "\n";
 
         for(int x = 0; x < lengthNumbers; x++){
             std::cout << numbersOne[i] << ",";
@@ -89,6 +89,65 @@ int main() {
     }
 
     cout << "\n";
+
+    // COUNT THE PASSES
+    std::cout << "---- COUNT THE PASSES ----\n";
+
+    int numbersTwo[4] = {6 ,4 ,3 ,1};
+    int lenNum = sizeof(numbersTwo) / sizeof(numbersTwo[0]);
+    int temporary;
+    int counterOne = 0;
+
+    for(int i = 0; i < lenNum - 1; i++){
+        for(int j = 0; j < lenNum - 1 - i; j++){
+            if(numbersTwo[j] > numbersTwo[j + 1]){
+                temporary = numbersTwo[j];
+                numbersTwo[j] = numbersTwo[j + 1];
+                numbersTwo[j + 1] = temporary;
+
+            }
+            counterOne++;
+        }
+    }
+
+    for(int x = 0; x < lenNum; x++){
+        cout << numbersTwo[x] << " ";
+    }
+
+    std::cout << "Numbers of counts : " << counterOne << "\n";
+    std::cout << "\n---- THE END ----\n";
+    cout << "\n";
+
+    // SORT STRING
+    std::cout << "\n---- SORT STRINGS ----\n";
+
+    std::string words[] = {"pear", "apple", "orange", "banana", "watermelon"};
+    int lenStr = 5;
+    std::string boxWord;
+
+    for(int i = 0; i < lenStr - 1; i++){
+        bool swapped = false;
+
+        for(int j = 0; j < lenStr - 1 - i; j++){
+            if(words[j] > words[j + 1]){
+                boxWord = words[j];
+                words[j] = words[j + 1];
+                words[j + 1] = boxWord;
+
+                swapped = true;
+            }
+        }
+
+        if(!swapped) {
+            break;
+        }
+    }
+
+    for(int y = 0; y < lenStr; y++){
+        std::cout << words[y] << " ";
+    }
+
+    std::cout << "\n---- THE END ----\n";
 
 
     // Simple Algorithm : Fibonacci Numbers
