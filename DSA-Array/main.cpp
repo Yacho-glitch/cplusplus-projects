@@ -1,0 +1,249 @@
+#include <iostream>
+#include <utility>
+#include <string>
+using namespace std;
+
+/*
+int count = 1;
+
+void recursionFibonacci(int prev1, int prev2) {
+    if (count <= 18) {
+        int newFibo = prev1 + prev2;
+        cout << newFibo << "\n";
+        prev1 = prev2;
+        prev2 = newFibo;
+
+        count += 1;
+        recursionFibonacci(prev1, prev2);
+    } else {
+        return;
+    }
+};
+
+void recursionFibonacciTwo(int n) {
+    if (n <= 1) {
+        return n;
+    } else {
+        return recursionFibonacciTwo(n - 1) + recursionFibonacciTwo(n - 2);
+    }
+}
+*/
+
+struct Person {
+    string name;
+    int age;
+};
+
+int main() {
+
+    // USE BUBBLE SORT WITH OBJECT
+    Person people[] = {
+         {"Mary", 25},
+         {"Leo", 19},
+         {"Sam", 32}
+    };
+
+    int lengthPeople = 3;
+    Person box;
+
+    for(int i = 0; i < lengthPeople - 1; i++){
+        for(int j = 0; j < lengthPeople - 1 - i; j++){
+            if(people[j].age > people[j + 1].age){
+                box = people[j];
+                people[j] = people[j + 1];
+                people[j + 1] = box;
+            }
+        }
+    }
+
+    for(int i = 0; i < lengthPeople; i++){
+        cout << people[i].name << ", age " << people[i].age << "\n";
+    }
+
+
+
+
+    // Simple Algorithm : Fibonacci Numbers
+    //int a = 0;
+    //int b = 1;
+    //int newFibonacci;
+
+    // For Loop : methOne
+    /*for (int i = 0; i < 18; i++) {
+        newFibonacci = a + b;
+        cout << newFibonacci << "\n";
+        a = b;
+        b = newFibonacci;
+    }*/
+
+    // Recursion : methTwo
+    // recursionFibonacci(0, 1);
+
+
+    /* Search for the lowest value : Arrays */
+
+    /*int table[8] = { 8, 4, 1, 12, 88, 7, 3, 5 };
+    int minValue = table[0];
+
+    for (int i : table) {
+        if (i < minValue) {
+            minValue = i;
+        }
+    }
+
+    cout << "The lowest value is : " << minValue << "\n";
+    */
+
+
+    // Bubble Sort :
+    //int array[] = { 4, 8, 1, 7, 5 };
+    //int length = sizeof(array) / sizeof(array[0]);
+    //int box = 0;
+
+    /*for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            if (array[j] > array[j + 1]) {
+                int box = array[j];
+                array[j] = array[j + 1];
+                array[j + 1] = box;
+
+            }
+        }
+    }
+
+    for (int i = 0; i < 5; i++) {
+        std::cout << array[i] << " " << "\n";
+    }*/
+
+    /*
+    int numbers[] = {9, 3, 6, 2, 7, 4};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+    int box;
+
+    for(int i = 0; i < length - 1; i++) {
+        for(int j = 0; j < length - 1 - i; j++) {
+            if(numbers[j] > numbers[j + 1]) {
+                box = numbers[j];
+                numbers[j] = numbers[j + 1];
+                numbers[j + 1] = box;
+            }
+        }
+    }
+
+    for(int i = 0; i < 6; i++) {
+        std::cout << numbers[i] << " ";
+    }
+    */
+
+    // ex1 : Trace one pass
+    /*
+    int numbers[] = {6,3,5,1};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+    int box;
+
+    for(int pass = 0; pass < length - 1; pass++) {
+        for(int i = 0; i < length - 1 - pass; i++) {
+            if(numbers[i] > numbers[i + 1]) {
+                box = numbers[i];
+                numbers[i] = numbers[i + 1];
+                numbers[i + 1] = box;
+            }
+        }
+
+        for(int i = 0; i < 4; i++) {
+            cout << numbers[i] << " ,";
+        }
+
+        cout << "After each pass : " << pass << "\n";
+    }
+    */
+
+    // ex2 : Sort by hand
+    /*
+    int numbers[4] = {8,2,7,4};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+    int box;
+
+    for(int i = 0; i < length - 1; i++) {
+        for(int j = 0; j < length - 1 - i; j++) {
+            if(numbers[j] > numbers[j + 1]) {
+                box = numbers[j];
+                numbers[j] = numbers[j + 1];
+                numbers[j + 1] = box;
+            }
+        }
+    }
+
+    for(int i = 0; i < length; i++) {
+        cout << numbers[i] << " ";
+    }
+
+    */
+
+    // ex3 : Write the code
+    /*int numbers[5] = {10,1,6,3,2};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+    int box;
+
+    for(int i = 0; i < length - 1; i++){
+        for(int j = 0; j < length - 1 - i; j++){
+            if(numbers[j] > numbers[j + 1]) {
+                box = numbers[j];
+                numbers[j] = numbers[j + 1];
+                numbers[j + 1] = box;
+            }
+        }
+    }
+
+    for(int i = 0; i < length; i++) {
+        cout << numbers[i] << " ";
+    }
+    */
+
+    // ex4 : Sort descending
+    /*int numbers[4] = {3,9,1,6};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+    int boxTemp;
+
+    for(int i = 0; i < length - 1; i++){
+        for(int j = 0; j < length - 1 - i; j++){
+            if(numbers[j] < numbers[j + 1]){
+                boxTemp = numbers[j];
+                numbers[j] = numbers[j + 1];
+                numbers[j + 1] = boxTemp;
+            }
+        }
+    }
+
+    for(int i = 0; i < length; i++) {
+        cout << numbers[i] << " ";
+    }
+    */
+
+    // ex5 : Count swaps
+    int numbers[4] = {4,1,3,2};
+    int length = sizeof(numbers) / sizeof(numbers[0]);
+    int temp;
+    int counter = 0;
+
+    for(int i = 0; i < length - 1; i++){
+        for(int j = 0; j < length - 1 - i; j++){
+            if(numbers[j] > numbers[j + 1]){
+                temp = numbers[j];
+                numbers[j] = numbers[j + 1];
+                numbers[j + 1] = temp;
+            }
+
+            counter++;
+        }
+    }
+
+    for(int i = 0; i < length; i++){
+        cout << numbers[i] << " ";
+    }
+
+    cout << "The numbers of the swaps is " << counter;
+
+    cout << "\n";
+    return 0;
+}

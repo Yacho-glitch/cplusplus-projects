@@ -89,7 +89,7 @@ void viewCart() {
     cout << "\n=========================================================\n";
     cout << left
          << setw(5)  << "ID"
-         << setw(20) << "Product"
+         << setw(20) << "Product// "
          << setw(15) << "Price"
          << setw(10) << "Quantity"
          << endl;
