@@ -60,7 +60,35 @@ int main() {
         cout << people[i].name << ", age " << people[i].age << "\n";
     }
 
+    // TRACE ONE PASS
+    int numbersOne[4] = {7, 2, 5, 1};
+    int lengthNumbers = sizeof(numbersOne) / sizeof(numbersOne[0]);
+    int emptyBox;
 
+    for(int i = 0; i < lengthNumbers - 1; i++){
+        for(int j = 0; j < lengthNumbers - 1 - i; j++){
+            if(numbersOne[j] > numbersOne[j + 1]){
+                emptyBox = numbersOne[j];
+                numbersOne[j] = numbersOne[j + 1];
+                numbersOne[j + 1] = emptyBox;
+            }
+        }
+
+        cout << "\n After the pass : " << i << "\n";
+
+        for(int x = 0; x < lengthNumbers; x++){
+            std::cout << numbersOne[i] << ",";
+        }
+
+    }
+
+    cout << "\n";
+
+    for(int i = 0; i < lengthNumbers; i++){
+        cout << numbersOne[i] << " ";
+    }
+
+    cout << "\n";
 
 
     // Simple Algorithm : Fibonacci Numbers
