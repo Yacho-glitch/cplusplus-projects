@@ -29,12 +29,52 @@ void recursionFibonacciTwo(int n) {
 }
 */
 
+void bubbleSort(int numbers[], int length){
+    for(int i = 0; i < length - 1; i++){
+        bool swapped = false;
+
+        for(int j = 0; j < length - 1 - i; j++){
+            if(numbers[j] > numbers[j + 1]){
+                int temporary = numbers[j];
+                numbers[j] = numbers[j + 1];
+                numbers[j + 1] = temporary;
+
+                swapped = true;
+            }
+        }
+
+        if(!swapped) {
+            break;
+        }
+    }
+}
+
+void printArray(int numbers[], int length){
+    for(int x = 0; x < length; x++){
+        cout << numbers[x] << " ";
+    }
+    cout << "\n";
+}
+
 struct Person {
     string name;
     int age;
 };
 
 int main() {
+
+    // CUSTOMER BUBBLE SORT FUNCTION
+    int first[] = {8, 3, 6, 1};
+    int second[] = {12, 5, 9, 2, 7};
+
+    int firstLength = sizeof(first) / sizeof(first[0]);
+    int secondLength = sizeof(second) / sizeof(second[0]);
+
+    bubbleSort(first, firstLength);
+    bubbleSort(second, secondLength);
+
+    printArray(first, firstLength);
+    printArray(second, secondLength);
 
     // USE BUBBLE SORT WITH OBJECT
     Person people[] = {
@@ -332,5 +372,32 @@ int main() {
     cout << "The numbers of the swaps is " << counter;
 
     cout << "\n";
+
+    // SELECTION SORT
+    std::cout << "\n\n\n---- SELECTION SORT ----\n\n";
+
+    int thirdArray[] = {7, 3, 9, 5, 4};
+    int lenThirdArr = sizeof(thirdArray) / sizeof(thirdArray[0]);
+
+    for(int i = 0; i < lenThirdArr; i++){
+        int smallestIndex = i;
+
+        for(int j = i + 1; j < lenThirdArr; j++){
+            if(thirdArray[j] < thirdArray[smallestIndex]){
+                smallestIndex = j;
+            }
+        }
+
+        int temporary = thirdArray[i];
+        thirdArray[i] = thirdArray[smallestIndex];
+        thirdArray[smallestIndex] = temporary;
+    }
+
+    for(int x = 0; x < lenThirdArr; x++){
+        cout << thirdArray[x] << " ";
+    }
+
+    cout << "\n";
+
     return 0;
 }
